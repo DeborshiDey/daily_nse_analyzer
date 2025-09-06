@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NSE Daily Data Analyzer - Your Trading Methodology</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="analyzer-app">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <h1 class="app-title">NSE Daily Data Analyzer</h1>
+                    <div class="market-info">
+                        <span class="market-status">Post-Market Analysis</span>
+                        <span class="analysis-date" id="analysisDate">Today's Session</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="container">
+                <!-- Data Upload Section -->
+                <section class="upload-section" id="uploadSection">
+                    <div class="card">
+                        <div class="card__body">
+                            <h2>Upload Your NSE Data</h2>
+                            <p class="section-subtitle">Upload end-of-day NSE CSV data for comprehensive technical analysis using your exact methodology</p>
+                            
+                            <div class="upload-methods">
+                                <!-- CSV File Upload -->
+                                <div class="upload-method">
+                                    <h3>Upload CSV File</h3>
+                                    <div class="file-upload-area" id="fileUploadArea">
+                                        <div class="upload-icon">📁</div>
+                                        <p>Drag and drop your NSE CSV file here</p>
+                                        <p class="upload-or">or</p>
+                                        <button type="button" class="btn btn--outline" onclick="document.getElementById('csvFileInput').click()">
+                                            Choose File
+                                        </button>
+                                        <input type="file" id="csvFileInput" accept=".csv" style="display: none;">
+                                    </div>
+                                    <div class="upload-status" id="uploadStatus"></div>
+                                </div>
+                                
+                                <!-- Paste CSV Data -->
+                                <div class="upload-method">
+                                    <h3>Paste CSV Data</h3>
+                                    <textarea id="csvTextInput" class="form-control" rows="10" 
+                                              placeholder="Paste your NSE CSV data here...
+
+Example format:
+Symbol,Open,High,Low,Prev Close,LTP,Chng,% Chng,Volume,Value,52W H,52W L,30 D,365 D
+RELIANCE,2847.35,2865.40,2840.15,2845.20,2856.75,11.55,0.41,2340000,668.5,3024.90,2220.30,2.15,12.87
+HDFCBANK,1542.15,1548.30,1535.20,1540.85,1544.70,3.85,0.25,1850000,285.7,1795.00,1363.55,-1.25,8.95"></textarea>
+                                    <button class="btn btn--primary btn--full-width" id="analyzeBtn">
+                                        Analyze Data
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Analysis Results Dashboard -->
+                <section class="results-dashboard hidden" id="resultsDashboard">
+                    <!-- Summary Cards -->
+                    <div class="summary-section">
+                        <div class="summary-grid">
+                            <div class="summary-card">
+                                <div class="card-header">
+                                    <h3>Analysis Summary</h3>
+                                    <span class="card-icon">📊</span>
+                                </div>
+                                <div class="metrics">
+                                    <div class="metric">
+                                        <span class="metric-value" id="totalStocks">0</span>
+                                        <span class="metric-label">Total Stocks</span>
+                                    </div>
+                                    <div class="metric">
+                                        <span class="metric-value buy" id="buySignals">0</span>
+                                        <span class="metric-label">BUY Signals</span>
+                                    </div>
+                                    <div class="metric">
+                                        <span class="metric-value sell" id="sellSignals">0</span>
+                                        <span class="metric-label">SELL Signals</span>
+                                    </div>
+                                    <div class="metric">
+                                        <span class="metric-value monitor" id="monitorCount">0</span>
+                                        <span class="metric-label">Monitor</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="summary-card">
+                                <div class="card-header">
+                                    <h3>4H RSI Distribution</h3>
+                                    <span class="card-icon">📈</span>
+                                </div>
+                                <div class="metrics">
+                                    <div class="metric">
+                                        <span class="metric-value oversold" id="oversoldCount">0</span>
+                                        <span class="metric-label">Oversold (<40)</span>
+                                    </div>
+                                    <div class="metric">
+                                        <span class="metric-value overbought" id="overboughtCount">0</span>
+                                        <span class="metric-label">Overbought (>70)</span>
+                                    </div>
+                                    <div class="metric">
+                                        <span class="metric-value neutral" id="neutralCount">0</span>
+                                        <span class="metric-label">Neutral</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="summary-card">
+                                <div class="card-header">
+                                    <h3>Volume Analysis</h3>
+                                    <span class="card-icon">📦</span>
+                                </div>
+                                <div class="metrics">
+                                    <div class="metric">
+                                        <span class="metric-value high-volume" id="highVolumeCount">0</span>
+                                        <span class="metric-label">High Volume</span>
+                                    </div>
+                                    <div class="metric">
+                                        <span class="metric-value elevated-volume" id="elevatedVolumeCount">0</span>
+                                        <span class="metric-label">Elevated</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="summary-card">
+                                <div class="card-header">
+                                    <h3>Trend Lines</h3>
+                                    <span class="card-icon">📉</span>
+                                </div>
+                                <div class="metrics">
+                                    <div class="metric">
+                                        <span class="metric-value support" id="supportTouchCount">0</span>
+                                        <span class="metric-label">Support Touch</span>
+                                    </div>
+                                    <div class="metric">
+                                        <span class="metric-value resistance" id="resistanceTouchCount">0</span>
+                                        <span class="metric-label">Resistance Touch</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tomorrow's Watchlist -->
+                    <div class="watchlist-section">
+                        <div class="card">
+                            <div class="card__body">
+                                <h2>Tomorrow's Priority Watchlist</h2>
+                                <div class="watchlist-tabs">
+                                    <button class="tab-btn active" data-tab="buy">High Priority BUY</button>
+                                    <button class="tab-btn" data-tab="sell">High Priority SELL</button>
+                                    <button class="tab-btn" data-tab="monitor">Monitor List</button>
+                                </div>
+                                <div class="watchlist-content" id="watchlistContent">
+                                    <div class="watchlist-tab active" data-tab="buy" id="buyWatchlist">
+                                        <div class="empty-watchlist">No BUY signals detected with all criteria met</div>
+                                    </div>
+                                    <div class="watchlist-tab" data-tab="sell" id="sellWatchlist">
+                                        <div class="empty-watchlist">No SELL signals detected with all criteria met</div>
+                                    </div>
+                                    <div class="watchlist-tab" data-tab="monitor" id="monitorWatchlist">
+                                        <div class="empty-watchlist">No stocks meeting partial criteria</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Analysis Actions -->
+                    <div class="analysis-actions">
+                        <div class="action-buttons">
+                            <button class="btn btn--primary" id="exportBtn">Export Results to CSV</button>
+                            <button class="btn btn--secondary" id="saveAnalysisBtn">Save Analysis</button>
+                            <button class="btn btn--outline" id="newAnalysisBtn">New Analysis</button>
+                        </div>
+                    </div>
+
+                    <!-- Complete Analysis Table -->
+                    <div class="analysis-table-section">
+                        <div class="card">
+                            <div class="card__header">
+                                <h2>Complete Stock Analysis</h2>
+                                <div class="table-controls">
+                                    <select class="form-control" id="sortSelect">
+                                        <option value="signal">Sort by Signal</option>
+                                        <option value="rsi">Sort by RSI</option>
+                                        <option value="volume">Sort by Volume</option>
+                                        <option value="symbol">Sort by Symbol</option>
+                                    </select>
+                                    <input type="text" class="form-control" id="searchInput" placeholder="Search stocks...">
+                                </div>
+                            </div>
+                            <div class="table-container">
+                                <table class="analysis-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Stock Symbol</th>
+                                            <th>Current Price</th>
+                                            <th>Change %</th>
+                                            <th>4H RSI</th>
+                                            <th>200 EMA Status</th>
+                                            <th>Trend Line</th>
+                                            <th>Volume Status</th>
+                                            <th>Signal</th>
+                                            <th>Tomorrow Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="analysisTableBody">
+                                        <!-- Analysis results will be populated here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Tomorrow's Action Plan Modal -->
+        <div class="modal hidden" id="actionPlanModal">
+            <div class="modal-overlay"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Tomorrow's Action Plan</h2>
+                    <button class="modal-close" id="closeActionModal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="action-plan-content" id="actionPlanContent">
+                        <!-- Action plan will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
